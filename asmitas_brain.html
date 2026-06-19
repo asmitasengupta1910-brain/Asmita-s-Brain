@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asmita's Brain</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ede8de;
+  --card-bg: #f6f1e7;
+  --ink: #1a1512;
+  --ink-60: #5c5549;
+  --ink-30: #9c9489;
+  --blue: #1b3d6b;
+  --blue-light: #e4edf7;
+  --gold: #8f6831;
+  --gold-light: #f3e9d4;
+  --rust: #b54035;
+  --rust-light: #f7e8e6;
+  --sage: #3d6b57;
+  --sage-light: #e4eeea;
+  --plum: #5c3a6b;
+  --plum-light: #ede4f3;
+  --radius: 3px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+  margin-bottom: 2.5rem;
+}
+
+h1.title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3.8rem, 10vw, 9rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h1.title em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+.yamuna-wrap {
+  margin: 2.5rem 0 2rem;
+  width: 100%;
+}
+
+.tagline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 300;
+  color: var(--ink-60);
+  max-width: 520px;
+  line-height: 1.55;
+  padding-left: 1px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--ink-30);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── FILTER NAV ── */
+#filter-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(26,21,18,0.1);
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+  margin-right: 0.5rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(26,21,18,0.15);
+  border-radius: 2px;
+  padding: 0.35rem 0.85rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-60);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.filter-btn.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #f6f1e7;
+}
+
+/* ── WORKS ── */
+#works {
+  padding: 3rem 2rem 6rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+#works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid rgba(26,21,18,0.1);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 0 12px 32px rgba(26,21,18,0.1);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card[data-cat="poetry"] { transform: rotate(-0.6deg); }
+.card[data-cat="poetry"]::before { background: var(--plum); }
+.card[data-cat="prose"] { transform: rotate(0.4deg); }
+.card[data-cat="prose"]::before { background: var(--sage); }
+.card[data-cat="fiction"] { transform: rotate(-0.3deg); }
+.card[data-cat="fiction"]::before { background: var(--rust); }
+.card[data-cat="script"] { transform: rotate(0.7deg); }
+.card[data-cat="script"]::before { background: var(--gold); }
+
+.card:nth-child(2) { transform: rotate(0.5deg); }
+.card:nth-child(4) { transform: rotate(-0.8deg); }
+.card:nth-child(6) { transform: rotate(0.3deg); }
+.card:nth-child(8) { transform: rotate(-0.5deg); }
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.tag-poetry { background: var(--plum-light); color: var(--plum); }
+.tag-prose { background: var(--sage-light); color: var(--sage); }
+.tag-fiction { background: var(--rust-light); color: var(--rust); }
+.tag-script { background: var(--gold-light); color: var(--gold); }
+
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+
+.card-excerpt {
+  font-size: 0.88rem;
+  color: var(--ink-60);
+  line-height: 1.7;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-read {
+  margin-top: 1.25rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+.card:hover .card-read { color: var(--blue); }
+
+.card-read-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.card:hover .card-read-arrow { transform: translateX(4px); }
+
+/* hidden/visible for filter */
+.card.hidden-card {
+  display: none;
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20,16,12,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(2px);
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-box {
+  background: #f8f3ea;
+  border-radius: 4px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 2.5rem 2.5rem 3rem;
+  position: relative;
+  transform: translateY(16px);
+  transition: transform 0.3s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-30) transparent;
+}
+
+.modal-backdrop.open .modal-box {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: transparent;
+  border: 1px solid rgba(26,21,18,0.15);
+  border-radius: 2px;
+  width: 32px;
+  height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink-60);
+  transition: all 0.2s;
+}
+
+.modal-close:hover { background: var(--ink); color: var(--card-bg); }
+
+.modal-tag { margin-bottom: 1rem; }
+
+.modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.modal-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--ink-30);
+  margin-bottom: 1.75rem;
+}
+
+.modal-body {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink-60);
+  white-space: pre-wrap;
+}
+
+.modal-body p { margin-bottom: 1em; }
+
+.modal-body .poem-line { display: block; line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(26,21,18,0.1);
+  padding: 2rem;
+  text-align: center;
+}
+
+.footer-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-60);
+}
+
+.footer-mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-30);
+  margin-top: 0.4rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  #hero { padding: 5rem 1.5rem 3rem; }
+  #works { padding: 2rem 1rem 4rem; }
+  #filter-nav { padding: 0.75rem 1rem; }
+  .modal-box { padding: 2rem 1.5rem 2.5rem; }
+  #works-grid { grid-template-columns: 1fr; }
+  .card { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Writer &nbsp;·&nbsp; Poet &nbsp;·&nbsp; Filmmaker</p>
+    <h1 class="title">Asmita's<br><em>Brain.</em></h1>
+
+    <div class="yamuna-wrap">
+      <svg viewBox="0 0 820 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;max-width:820px;display:block;">
+        <path d="M0 22 C60 10, 110 34, 180 20 C240 8, 290 32, 360 18 C420 6, 470 30, 540 16 C600 4, 660 28, 730 14 C780 4, 810 22, 820 19" stroke="#1b3d6b" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+        <path d="M0 26 C80 14, 140 36, 210 22 C280 10, 330 34, 400 20 C460 8, 520 32, 590 18 C650 6, 710 30, 780 16 C800 10, 815 20, 820 18" stroke="#1b3d6b" stroke-width="0.6" stroke-linecap="round" opacity="0.2"/>
+        <circle cx="0" cy="22" r="3" fill="#1b3d6b" opacity="0.3"/>
+        <circle cx="820" cy="19" r="3" fill="#1b3d6b" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <p class="tagline">"Love will remember<br>what the maps will forget."</p>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>read</span>
+  </div>
+</section>
+
+<!-- FILTER NAV -->
+<nav id="filter-nav" aria-label="Filter works by category">
+  <span class="filter-label">Show</span>
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="poetry">Poetry</button>
+  <button class="filter-btn" data-filter="prose">Prose</button>
+  <button class="filter-btn" data-filter="fiction">Fiction</button>
+  <button class="filter-btn" data-filter="script">Script</button>
+</nav>
+
+<!-- WORKS GRID -->
+<main id="works" aria-label="Writing portfolio">
+  <div id="works-grid" role="list"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+  <div class="modal-box" tabindex="-1">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-tag" id="modal-tag-el"></div>
+    <h2 class="modal-title" id="modal-title-el"></h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body" id="modal-body-el"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-name">Asmita Sengupta</p>
+  <p class="footer-mono">Delhi &nbsp;·&nbsp; All pieces her own</p>
+</footer>
+
+<script>
+const works = [
+  {
+    id: 'line-map',
+    cat: 'poetry',
+    title: 'They Drew a Line on the Map',
+    excerpt: 'They drew a line on the map / with steady hands, / calling it certainty — / They drew a line on the map because / they couldn\'t draw a line on love.',
+    body: `They drew a line on the map
+with steady hands,
+calling it certainty
+
+They drew a line on the map because
+they couldn't draw a line on love.
+
+My home smelled like love,
+cracked walls, borrowed furniture, tea cups piled up in the kitchen sink
+refusing to be neat
+
+My home smelled like freedom.
+
+They drew a line on the map. They stole my home.
+
+Love made a nest in my mind,
+imperfect and warm
+
+Love whispered- you are free here
+
+Love will remember
+What the maps will forget
+
+Love will remember the horrors
+That they try erase
+
+They drew a line on the map because
+they couldn't draw a line on love
+
+— Asmita Sengupta`
+  },
+  {
+    id: 'flowers',
+    cat: 'poetry',
+    title: 'The Flowers Still Bloom',
+    excerpt: 'Thoughts are cloaked, / Books are burned. / Voices hushed in the master\'s room, / Writers are exiled to lands unknown. / Look outside the window, the flowers still bloom.',
+    body: `The Flowers Still Bloom
+
+Thoughts are cloaked,
+Books are burned.
+Voices hushed in the master's room,
+Writers are exiled to lands unknown.
+
+Look outside the window, the flowers still bloom.
+
+Folded newspapers tucked at my front door are master's mouthpieces.
+
+I looked at the funeral pyre of truth, the smoke and the ashes parted their ways.
+
+Look up at the sky, it's not broken.
+
+Wounded writers have found their home,
+The prison keeps them warm.
+
+The walls have cracks, the light plays hide and seek.
+
+Their hands are chained, they hold on to their pens.
+
+Look outside the window, the flowers still bloom.
+
+— Asmita Sengupta`
+  },
+  {
+    id: 'oyster',
+    cat: 'poetry',
+    title: 'Oyster Without Pearls',
+    excerpt: 'My feelings are slipping away like a fistful of sand. / My soul is shattered like a sandcastle hit by the waves. / I am lost in the ocean, my soul is an oyster without pearls.',
+    body: `Oyster Without Pearls
+
+My feelings are slipping away like a fistful of sand.
+My soul is shattered like a sandcastle hit by the waves.
+I try to pick up my thoughts like you pick up the seashells.
+The seashells are broken, crushed by the feet of the unknown.
+I am lost in the ocean, my soul is an oyster without pearls.
+
+At the crack of dawn, I look for answers.
+The answers sway away with the wind. I look from a distance.
+
+I touch my soul, it crumbles into pieces.
+Adorning my neck with a pearl necklace, the pearls break away.
+My neck is bare just like my soul.
+My soul is an oyster without pearls.
+
+It has become fragile like a sandcastle; I am scared to touch it.
+
+— Asmita`
+  },
+  {
+    id: 'hands-cold',
+    cat: 'poetry',
+    title: 'Their Hands Are Cold',
+    excerpt: 'Those eyes wouldn\'t see the sunrise, / Those ears wouldn\'t hear the sirens anymore. / The world is on fire, / Their hands are cold.',
+    body: `Their Hands Are Cold
+
+Those eyes wouldn't see the sunrise,
+Those ears wouldn't hear the sirens anymore.
+
+Their hearts won't beat again,
+Tears wouldn't roll down their cheeks.
+
+The world will forget their laughter,
+Their cries of woe will haunt us forever.
+
+The world is on fire,
+Their hands are cold.
+
+— Asmita`
+  },
+  {
+    id: 'metro',
+    cat: 'prose',
+    title: 'A Different Story — Every Metro Station',
+    excerpt: 'The way the sun falls on your face, making its way to the track, to the early hour metros, creating shadows that travel along. Metro recognises the latecomers...',
+    body: `A Different Story — Every Metro Station
+
+The way the sun falls on your face, making its way to the track, to the early hour metros, creating shadows — that travel along.
+
+Metro recognises the latecomers. That's why when you're almost there, about to step in, reach for the door, it runs away. For you to catch a breath, a lesson that you shall never learn. For you'll arrive panting, yet again.
+
+Early hour office goers, big families, making spaces. Always a little more for another child to settle in, finally, you give in, you leave your seat and get up.
+
+Theatre kids — who are always running late, even if it's the first metro for the day, waiting to just run.
+
+University kids — most likely they're late for the class they planned to attend last night. Music bursting out of the headphones. When in groups — taking the entire compartment by the storm of their laughter. Perhaps when they're reading they're not even here.
+
+Men. Men who always make their way through the ladies' coach, unaffected as always. So many men. Staring, ogling, bumping into you, 4 times — 'accidentally'. The audacity, that sits there, occupying a big space. Hence walking 5 compartments to the women's coach makes all the sense in the world.
+
+Metro halts at the station. The security person by the women's coach — a hero. Thoroughly checking on the trespassers, showing them their place, for once, and all over again.
+
+Rajeev Chowk. Been here more than the number of times you could recollect. As sure as ever about the exit gate, you miss it sometimes, no matter how familiar you are with the city, those exit gates are the equation that you are never able to solve.
+
+Sunsets. Yamuna Bank. Kashmere Gate. The train passes by the Yamuna, with the evening sky making its way. As you stare out of the window, going back home, looking at the million city lights — making home in the Yamuna waters. Yamuna that we don't deserve. For that fleeting moment, so many dreams live, life slows down.`
+  },
+  {
+    id: 'letters',
+    cat: 'prose',
+    title: 'On Writing Letters',
+    excerpt: 'When was the last time you wrote a letter to someone? Reading a letter feels like reading a part of someone\'s heart that they are willingly offering you.',
+    body: `On Writing Letters
+
+When was the last time you wrote a letter to someone? How did it feel? Do you remember that feeling?
+
+I believe writing a letter is more than just an act of communication. Reading a letter feels like reading a part of someone's heart that they are willingly offering you. Remember how your eyes used to follow the postman's bicycle every time he arrived in your locality? Remember how you used to rush to the door to receive the letter? Opening the envelope felt like opening the cover page of a book. You've got the letter in your hand and now you'll find a cosy corner to read it.
+
+You wonder how many times the paper has smudged against the wrist of your loved one while writing it. The number of times the pen's bottom has touched your lips when you were struggling to put your thoughts down on paper makes you ponder about the richness of human emotions.
+
+Remember that sense of void you felt when you posted the letter and used to think about what else you could've written and what got left out — and made a promise yourself to pour your heart out in the next one.
+
+Writing letters to a lover has always been a famous trope in popular culture but I believe it would be injustice to overlook the letters that you wrote to your family and friends, the sense of tranquillity they carried is unmatched. Sometimes the letters smelled of the room they were written in and sometimes it smelled like the perfume of who wrote it. How does it feel to read love letters in times of war, when the world around you is broken into fragments, will your letter put it together — I wonder.
+
+— Asmita Sengupta`
+  },
+  {
+    id: 'zindagi',
+    cat: 'prose',
+    title: 'Zindagi Ka Naksha',
+    excerpt: 'An ode to undergrad days at Bharatiya Vidya Bhavan College. I never knew a place as foreign as this could become as familiar as a home is to one.',
+    body: `Zindagi Ka Naksha — An Ode to My Undergrad Days at Bharatiya Vidya Bhavan College
+
+Sometimes I wonder what my life would look like if BVBC weren't my college.
+
+Such is the human tendency — we always fail to appreciate what is there in one particular moment, and that is why we are always looking forward to the next moment. But because we never learn to appreciate the moment we are already living, we are never ready to find beauty in the next moment.
+
+I wonder what my mornings would have looked like if I weren't in BVBC. Would I be thinking of Mandi House so much as I do right now — absolutely not. I would have never known what truly makes it a heart. I would have never associated the trees from Mandi House to our college as something meaningful. Every morning, in every season, I have walked from Mandi House to our college and some trees and plants I know by heart. I never knew a place as foreign as this could become as familiar as a home is to one.
+
+I would have never known what it's like to have a school right beside a college campus, to witness a reflection of my childhood in those school kids who have the time of their lives in the playground. It's surreal how two phases of life exist in the same space.
+
+The conversations that I have shared with my friends, along with tees-chaalis rupay ki Maggie and the laughter that echoes afterwards, will always sound like a beautiful song that I would want to play on repeat.
+
+Our college building is just not a college building to me anymore; it's a second residence. Every once in a while, you find a spot you had never known before. It fills you with excitement and purpose. College is a home that never gets old, and the people in the college are part of a family that never stops growing.
+
+To be surrounded by art, to be at a place where every moment something is created — is the best part of studying here. BVBC is the muse of my storytelling.
+
+The fact that at the same time next year, I'd be preparing to leave this home fills me with nostalgia that I'm yet to experience.
+
+I sure do think about it a lot, but I don't regret anything (:
+
+— Asmita`
+  },
+  {
+    id: 'stolen',
+    cat: 'fiction',
+    title: 'Stolen Eyes',
+    excerpt: 'His eyes were dreamy and his hair always fell over them in the same way leaves fall over each other during autumn. His eyes were my favourite mirror.',
+    body: `Stolen Eyes
+
+I waited for him at the tea stall every evening. His eyes were dreamy and his hair always fell over them in the same way leaves fall over each other during the autumn season. There were voices in my head that he said he could hear and I believed him. We gave books to each other with flower petals pressed inside them. It was as if he would caress the petals gently and I could feel his warm hands on my face. His eyes could hold an ocean in them. Every time he blinked, I could hear my heart beating.
+
+I had always despised seeing myself in the mirror — it made me feel disgusted. The crooked alignment of my teeth felt like an imperfection I couldn't escape. The only place where I liked looking at myself was his eyes. My face had scars, I don't recall how I got them. He loved my scars, he said they looked like a difficult road to a beautiful destination.
+
+He always wore a cobalt blue shirt, he said it was his favourite colour. The shades of blue surrounded him like butterflies surrounding a blooming flower. He never told me his full name. I insisted on revealing his full name whenever I got the chance. He gave me the same response every time — "What's in a name?" We gazed at the stars together every night. I pointed at the twinkling stars and used to say how they twinkled like his eyes. This made him smile and every time he asked — 'what do you think about the dark blue that surrounds the stars?' Every time I had the same reply — "It's because of the blue that I can see the stars."
+
+He held me close to his chest and I looked into his eyes where I could see a reflection of myself that was more beautiful than any reflection I had seen in mirrors.
+
+We both went to the same college. I shared my lunch with him every day since he hated the food being served by the hostel. Mirrors made of glass can be broken but eyes cannot. In his eyes I would be beautiful forever — or so I thought.
+
+One morning I received a call from my friend and I could hear her voice shaking. She told me that Aarsheath is no more. Some students from his hostel had beaten him up when he refused to show his college identity card to them. They snatched his identity card and found out his full name.
+
+I was in love with him. I was in love with the reflection of myself in his eyes. He wrote me poems on beauty, love and revolution and told me I was all in one. My eyes were stolen and I couldn't see myself. I became blind. My mirror was broken.`
+  },
+  {
+    id: 'keepsake',
+    cat: 'script',
+    title: 'KEEPSAKE',
+    excerpt: 'Hum school mein milein thein. 8th class ka pehla din tha — we became close friends. Yeh dosti abhi bhi jawaan hain, 8 saal se upar ho gaye hain.',
+    body: `KEEPSAKE — A Brand Script
+
+Hum school mein milein thein. 8th class ka pehla din tha, wo aage baithi thi, zor zor se has rahi thi. Main peeche jaake baith gayi. Class 10th tak maine sirf yeh hasi ki awaaz suni. 11th class mein we became close friends.
+
+Commerce lekar balance sheet toh kabhi tally hui nahi, par dosti ka hisaab ekdum pakka ho gaya.
+
+Yeh dosti abhi bhi jawaan hain, 8 saal se upar ho gaye hai. School, college, lockdown mein dalgona coffee banana, corporate life ke dhakke khaana — sab ek saath experience kiya hain.
+
+Tuitions ne humein sikhaya ki successfully bunk kaise karte hain. Auto ke paise bachakar Bawarchi ke paneer momos khaatein thein. Wahi same order, har baar. Menu toh kabhi palatkar bhi nahi dekha.
+
+Stress ko bhagane ke liye, January ki thand mein scooty lekar, 40km, hawa khaate huye nikal padte thein — just to witness the sunrise.
+
+Commerce ke students thein, business karne ka bhooth sarr pe humesha se tha. 100rs se forms kharidkar unhi forms ko 200rs mein bech dete thein, aur profits uda dete thein momos par. Smart toh hum thein.
+
+Dono ka first day at college was a disaster. Aesthetically breakdown celebrate karna tha — we ate strawberries because wo saste thein.
+
+Life mein almost saare "firsts" humne saath experience kiye. Mujhe English gaane pasand hain aur wo Punjabi gaano pe vibe karti hain. Ek gulab jamun si sweet hain aur ek chilli potatoes jaisi spicy. Humari contrasting energies saalon se coexist kar rahi hain happily.
+
+All these years, humara business karne ka bhooth has been constant. We always loved flowers, flavoured ice creams and well-curated aesthetic setups.
+
+Aur humare life ke yeh chhote chhote moments, humari baatein, humare likes dislikes — yeh sab yaadein bante gaye. Humne kabhi grand plans nahi banaye, chhote chhote moments ko celebrate kiya aur memories banti gayi.
+
+Itne salon baad, finally, we are starting a journey. And uss journey ke centre mein hain yaadein.
+
+We believe friendship is not about milestones; it's about the small moments — jo yaadein ban jaati hain.
+
+Hum aapke inhi moments ko special banayenge with KEEPSAKE.
+
+KEEPSAKE will take care of your memories while you are happily living and cherishing them.
+
+Yeh bas ek shuruat hain — aapki yaadon ko aur special banane ki.`
+  }
+];
+
+function tagHTML(cat) {
+  const labels = { poetry: 'Poetry', prose: 'Prose', fiction: 'Fiction', script: 'Script' };
+  return `<span class="card-tag tag-${cat}">${labels[cat] || cat}</span>`;
+}
+
+function buildCards() {
+  const grid = document.getElementById('works-grid');
+  works.forEach(w => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.setAttribute('data-cat', w.cat);
+    el.setAttribute('role', 'listitem');
+    el.setAttribute('tabindex', '0');
+    el.innerHTML = `
+      ${tagHTML(w.cat)}
+      <h2 class="card-title">${w.title}</h2>
+      <p class="card-excerpt">${w.excerpt}</p>
+      <div class="card-read">Read <span class="card-read-arrow">→</span></div>
+    `;
+    el.addEventListener('click', () => openModal(w));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(w); });
+    grid.appendChild(el);
+  });
+}
+
+function openModal(w) {
+  document.getElementById('modal-tag-el').innerHTML = tagHTML(w.cat);
+  document.getElementById('modal-title-el').textContent = w.title;
+  document.getElementById('modal-body-el').innerHTML = w.body
+    .split('\n')
+    .map(line => line.trim() === '' ? '<br>' : `<span class="poem-line">${line}</span>`)
+    .join('');
+  const m = document.getElementById('modal');
+  m.classList.add('open');
+  m.querySelector('.modal-box').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.card').forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) {
+        card.classList.remove('hidden-card');
+      } else {
+        card.classList.add('hidden-card');
+      }
+    });
+  });
+});
+
+buildCards();
+</script>
+</body>
+</html>
